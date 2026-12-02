@@ -1,0 +1,37 @@
+.edu-footer {
+  padding: 32px 20px;
+  background: #fff;
+  color: #444;
+  font: 14px/1.5 var(--t-text-font, Arial);
+}
+
+.edu-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 30px;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.edu-footer__links a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+.edu-footer__links a:hover,
+.edu-footer__links a:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 599px) {
+  .edu-footer {
+    padding: 24px 16px;
+  }
+
+  .edu-footer__links {
+    flex-direction: column;
+  }
+}
