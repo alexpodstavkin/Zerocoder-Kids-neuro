@@ -1,0 +1,9 @@
+.form-register {
+  overflow: hidden;
+}
+
+.local-form {
+  display: block;
+  width: 100%;
+  border: 0;
+}

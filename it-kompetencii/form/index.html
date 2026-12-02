@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; connect-src 'none'; base-uri 'none'">
+  <title>Регистрация участника</title>
+  <link rel="stylesheet" href="vendor/intl-tel.css">
+  <link rel="stylesheet" href="form.css">
+  <script defer src="vendor/intl-tel.min.js"></script>
+  <script type="module" src="form.js"></script>
+</head>
+<body>
+  <form id="registration" novalidate>
+    <div class="fields">
+      <input id="full-name" class="field" placeholder="Введите ваше имя" aria-label="Введите ваше имя" autocomplete="off" maxlength="60" required>
+      <input id="phone" class="field" type="tel" placeholder="Введите ваш телефон" aria-label="Введите ваш телефон" autocomplete="off" required>
+      <input id="email" class="field" type="email" placeholder="Введите ваш эл. адрес" aria-label="Введите ваш эл. адрес" autocomplete="off" maxlength="60" required>
+      <button class="submit" type="submit">Получить доступ</button>
+    </div>
+
+    <div class="consents">
+      <label class="consent">
+        <input id="privacy" type="checkbox" checked required>
+        <span>Подтверждаю, что ознакомлен(а) и принимаю условия <a href="https://zerocoder.ru/terms" rel="noopener" target="_blank">Оферты</a> и <a href="https://zerocoder.ru/privacy" rel="noopener" target="_blank">согласие на обработку персональных данных</a> в целях исполнения Оферты .</span>
+      </label>
+      <label class="consent">
+        <input id="mailing" type="checkbox">
+        <span>Хочу получать ссылки на активности, новости сервиса, полезные материалы и <a href="https://university.zerocoder.ru/pl/fileservice/user/file/download/h/96ba2f8b8393181b067399c21707f8b4.pdf" target="_blank" rel="noopener">специальные предложения по указанным контактным данным</a></span>
+      </label>
+    </div>
+
+    <p id="form-status" role="status" hidden></p>
+  </form>
+</body>
+</html>
