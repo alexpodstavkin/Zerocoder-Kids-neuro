@@ -272,6 +272,8 @@ p, li { text-wrap: pretty; }
   border-radius: 20px;
 }
 
+.form-register iframe { display: block; }
+
 .sphere { position: absolute; pointer-events: none; }
 .sphere--r { right: -87px; top: 287px; width: 174px; height: 170px; }
 .sphere--l { left: -51px; top: 116px; width: 101px; height: 99px; }
