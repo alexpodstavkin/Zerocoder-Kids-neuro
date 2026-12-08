@@ -123,13 +123,6 @@ header ._logo_1w5x9_43 {
   filter: grayscale(1) brightness(1.7);
 }
 
-@media (max-width: 759px) {
-  ._image_1d96n_7 {
-    transform: scale(1.35);
-    transform-origin: 87% 51%;
-  }
-}
-
 .lecture-gifts__title { margin: 0 0 12px; }
 
 .lecture-gifts p { margin: 0 0 10px; }
@@ -653,29 +646,107 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   }
 
   ._root_1801j_18 { inset-inline: var(--mobile-page-gutter); }
-
-  #claude-code ._img_1arjx_31 {
-    aspect-ratio: auto;
-    height: min(44vw, 210px);
-  }
-
-  #claude-code h1 { text-wrap: balance; }
 }
 
-#claude-code ._bottomContentWrapper_1arjx_56 {
-  margin-top: 20px;
+.course-hero__panel {
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(20px, 4vw, 60px);
+  border: 1px solid #293d62;
+  border-radius: clamp(22px, 2.5vw, 32px);
+  background: radial-gradient(ellipse at 86% 28%, #273b6b, transparent 62%), #091d39;
+  color: #fff;
 }
 
-#claude-code .hero-registration {
+.course-hero__level {
+  --color: 255, 255, 255, .75;
+  margin-bottom: 12px;
+  color: #c9d6ec;
+  font: var(--body-medium);
+}
+
+.course-hero h1 {
+  max-width: 14ch;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(34px, 10.5vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.course-hero__lead {
+  max-width: 43ch;
+  margin: 0;
+  color: #e1e9f8;
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.45;
+}
+
+.hero-registration {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: min(100%, 450px);
+  margin-top: clamp(18px, 2vw, 28px);
 }
 
-.hero-registration ._ctaButtonWrapper_tqpd2_27 {
-  width: 100%;
+.hero-registration ._button_1ybcb_5[data-size="large"] {
   min-width: 0;
+  min-height: 56px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.course-hero__next {
+  margin: 0;
+  color: #cbd8ef;
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.4;
+}
+
+.course-hero__example {
+  display: none;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #5b6d99;
+  border-radius: clamp(16px, 2vw, 26px);
+  background: #21365d;
+  box-shadow: 0 18px 44px rgb(3 12 30 / 48%);
+}
+
+.course-hero__example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.course-hero__example figcaption {
+  padding: 12px 16px;
+  color: #edf2ff;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.35;
+}
+
+@media (min-width: 760px) {
+  .course-hero__panel { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .course-hero h1 { font-size: clamp(38px, 4.15vw, 62px); }
+  .course-hero__example { display: block; }
+}
+
+@media (min-width: 760px) and (max-width: 1023px) {
+  .course-hero { padding-inline: 20px; }
+}
+
+@media (min-width: 760px) and (max-height: 520px) and (pointer: coarse) {
+  .course-hero__panel { grid-template-columns: minmax(0, 1fr); }
+  .course-hero h1 { max-width: none; }
+  .course-hero__example { display: none; }
 }
 
 .registration-countdown {
@@ -706,6 +777,18 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   letter-spacing: -.04em;
   line-height: 1;
   white-space: nowrap;
+}
+
+.hero-registration .registration-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.hero-registration .registration-countdown__time {
+  font-size: clamp(21px, 2vw, 29px);
 }
 
 .sticky-registration {
@@ -739,76 +822,5 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   .sticky-registration ._button_1ybcb_5[data-size="large"] {
     padding-inline: 8px;
     font-size: clamp(13px, 3.8vw, 15px);
-  }
-}
-
-@media (min-width: 760px) and (max-width: 1279px) {
-  #claude-code ._content_1arjx_11 {
-    box-sizing: border-box;
-    justify-content: center;
-    min-height: clamp(480px, 47vw, 560px);
-    padding: clamp(26px, 3.2vw, 40px);
-    background: #0b234a;
-  }
-
-  #claude-code ._img_1arjx_31 {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-  }
-
-  #claude-code ._img_1arjx_31 img { object-position: 70% center; }
-
-  #claude-code ._img_1arjx_31::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #081f43 5%, rgb(8 31 67 / 92%) 32%, rgb(8 31 67 / 48%) 59%, transparent 85%);
-    content: "";
-  }
-
-  #claude-code ._textContent_1arjx_43 {
-    position: relative;
-    width: min(58%, 500px);
-    padding: 0;
-  }
-
-  #claude-code ._headerTitle_1arjx_80 {
-    font-size: clamp(35px, 3.85vw, 48px);
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-
-  #claude-code ._headerSubtitle_1arjx_91 {
-    font-size: clamp(16px, 1.65vw, 20px);
-    line-height: 1.4;
-  }
-}
-
-@media (min-width: 1280px) {
-  #claude-code ._textContent_1arjx_43 { justify-content: center; }
-
-  #claude-code ._bottomContentWrapper_1arjx_56 {
-    height: auto;
-    padding-top: 0;
-  }
-
-  #claude-code .hero-registration { position: static; }
-}
-
-@media (min-width: 1280px) and (max-height: 720px) {
-  #claude-code ._content_1arjx_11 {
-    aspect-ratio: auto;
-    min-height: clamp(470px, calc(100svh - 92px), 630px);
-    padding-block: 28px;
-  }
-
-  #claude-code ._headerTitle_1arjx_80 {
-    font-size: clamp(38px, 6.7vh, 52px);
-    line-height: 1.05;
-  }
-
-  #claude-code ._headerSubtitle_1arjx_91 {
-    font-size: clamp(17px, 2.8vh, 21px);
-    line-height: 1.4;
   }
 }
