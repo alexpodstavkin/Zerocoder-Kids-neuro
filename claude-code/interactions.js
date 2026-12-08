@@ -72,7 +72,7 @@
   }
 
   function initStickyActions() {
-    const hero = document.querySelector('.hero-registration button');
+    const hero = document.querySelector('._ctaButtonWrapper_tqpd2_27');
     const sticky = document.querySelector('._animated_youjc_3[data-is-full-on-mobile="true"]');
     if (hero && sticky) {
       const update = () => {
