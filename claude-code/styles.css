@@ -731,15 +731,11 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 }
 
 #claude-code .hero-registration__button {
-  --fill-accent-uchebnik: inherit;
-  --fill-accent-uchebnik-hover: inherit;
-  --color: var(--static-light);
   display: grid;
   justify-items: center;
   gap: 6px;
   padding: 14px 15px;
   border-radius: 20px;
-  color: #fff;
   text-align: center;
   white-space: normal;
 }
