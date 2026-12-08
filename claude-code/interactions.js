@@ -2,43 +2,72 @@
   'use strict';
 
   function initRegistrationCountdown() {
-    const countdown = document.querySelector('[data-registration-countdown]');
-    if (!countdown) return;
+    const countdowns = Array.from(document.querySelectorAll('[data-registration-countdown]'), (countdown) => {
+      const label = countdown.querySelector('.registration-countdown__label');
+      return {
+        label,
+        initialLabel: label.textContent,
+        display: countdown.querySelector('.registration-countdown__time'),
+      };
+    });
+    if (!countdowns.length) return;
 
-    const label = countdown.querySelector('.registration-countdown__label');
-    const display = countdown.querySelector('.registration-countdown__time');
     const storageKey = 'zerocoder-claude:registration-countdown-deadline';
     const durationMs = 9 * 60 * 60 * 1000;
-    let deadline = Date.now() + durationMs;
+    let activeDay;
+    let deadline;
+    let tick;
 
-    try {
-      const savedDeadline = Number(localStorage.getItem(storageKey));
-      if (Number.isFinite(savedDeadline) && savedDeadline > 0) {
-        deadline = savedDeadline;
-      } else {
-        localStorage.setItem(storageKey, String(deadline));
+    function deadlineForDay(now, day) {
+      const nextDeadline = now + durationMs;
+      try {
+        const savedDeadline = Number(localStorage.getItem(storageKey));
+        const startedAt = savedDeadline - durationMs;
+        if (startedAt > 0 && startedAt <= now && new Date(startedAt).toDateString() === day) {
+          return savedDeadline;
+        }
+        localStorage.setItem(storageKey, String(nextDeadline));
+      } catch {
+        // The timer keeps running for this visit if storage is unavailable.
       }
-    } catch {
-      // The timer keeps running for this visit if storage is unavailable.
+      return nextDeadline;
     }
 
     function update() {
-      const remainingMs = Math.max(0, deadline - Date.now());
+      window.clearTimeout(tick);
+      const now = new Date();
+      const day = now.toDateString();
+      if (activeDay !== day) {
+        activeDay = day;
+        deadline = deadlineForDay(now.getTime(), day);
+      }
+
+      const remainingMs = Math.max(0, deadline - now.getTime());
       const seconds = Math.ceil(remainingMs / 1000);
-      display.textContent = [
+      const time = [
         Math.floor(seconds / 3600),
         Math.floor(seconds / 60) % 60,
         seconds % 60,
       ].map((part) => String(part).padStart(2, '0')).join(':');
 
-      if (remainingMs === 0) {
-        label.textContent = 'Отсчёт завершён';
-        return;
+      for (const { label, initialLabel, display } of countdowns) {
+        const caption = remainingMs > 0 ? initialLabel : 'Отсчёт завершён';
+        if (label.textContent !== caption) label.textContent = caption;
+        if (display.textContent !== time) display.textContent = time;
       }
 
-      window.setTimeout(update, remainingMs % 1000 || 1000);
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const untilMidnight = midnight.getTime() - now.getTime();
+      const nextTick = remainingMs > 0 ? remainingMs % 1000 || 1000 : untilMidnight;
+      tick = window.setTimeout(update, Math.min(nextTick, untilMidnight));
     }
 
+    window.addEventListener('storage', (event) => {
+      if (event.key !== storageKey) return;
+      activeDay = undefined;
+      update();
+    });
+    document.addEventListener('visibilitychange', update);
     update();
   }
 

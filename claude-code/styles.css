@@ -418,6 +418,63 @@ header ._logo_1w5x9_43 {
   .lecture-comparison__list { grid-template-columns: minmax(0, 1fr); }
 }
 
+.lecture-cta {
+  margin-top: clamp(32px, 5vw, 72px);
+}
+
+.lecture-cta__panel {
+  display: grid;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  padding: clamp(20px, 4vw, 54px);
+  border: 1px solid #d9c9fb;
+  border-radius: clamp(20px, 2.5vw, 32px);
+  background: #eee7ff;
+  color: #281747;
+}
+
+.lecture-cta__panel h2 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3.1vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.lecture-cta__panel p {
+  max-width: 60ch;
+  margin: 0;
+  color: #4a3965;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.45;
+}
+
+:is(.lecture-cta__panel, .sticky-registration) ._button_1ybcb_5[data-size="large"] {
+  --fill-accent-uchebnik: 105, 61, 220;
+  --fill-accent-uchebnik-hover: 87, 42, 190;
+  min-width: 0;
+  min-height: 56px;
+  padding: 12px clamp(14px, 2.5vw, 32px);
+  border-radius: 16px;
+  font-size: clamp(15px, 1.4vw, 19px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (min-width: 760px) {
+  .lecture-cta__panel { grid-template-columns: minmax(0, 1fr) max-content; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .lecture-cta__panel {
+    border-color: #54406f;
+    background: #2a1e40;
+    color: #faf6ff;
+  }
+
+  .lecture-cta__panel p { color: #dfd2f3; }
+}
+
 .project-gallery {
   display: grid;
   gap: clamp(12px, 2vw, 24px);
@@ -657,6 +714,40 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   letter-spacing: -.04em;
   line-height: 1;
   white-space: nowrap;
+}
+
+.sticky-registration {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.registration-countdown--sticky {
+  flex: none;
+  align-content: center;
+  min-width: 110px;
+  padding: 7px 10px;
+}
+
+.registration-countdown--sticky .registration-countdown__label {
+  font-size: clamp(11px, 1vw, 14px);
+}
+
+.registration-countdown--sticky .registration-countdown__time {
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.sticky-registration ._button_1ybcb_5 {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+@media (max-width: 759px) {
+  .sticky-registration ._button_1ybcb_5[data-size="large"] {
+    padding-inline: 8px;
+    font-size: clamp(13px, 3.8vw, 15px);
+  }
 }
 
 @media (min-width: 760px) and (max-width: 1279px) {
