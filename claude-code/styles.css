@@ -282,27 +282,45 @@ header ._logo_1w5x9_43 {
 ._root_vi4zj_3[data-has-image="true"] > .lecture-gifts:last-child {
   min-height: 0;
   contain: none;
+  flex-flow: column;
   gap: 20px;
   padding-bottom: 20px;
 }
 
 ._root_vi4zj_3[data-has-image="true"] > .lecture-gifts:last-child ._leftColumnWrapper_vi4zj_33 {
-  flex: 1 1 auto;
   min-width: 0;
   max-width: none;
+  margin: 0;
 }
 
-.lecture-gifts ._pictureWrapper_vi4zj_47 {
+.lecture-gifts__image {
+  display: block;
   width: 100%;
   height: auto;
-  margin: 0;
-  overflow: hidden;
+  min-width: 0;
   border-radius: 16px;
   align-self: center;
 }
 
-@media (min-width: 760px) and (max-width: 1023px), (min-width: 1280px) {
-  .lecture-gifts ._pictureWrapper_vi4zj_47 { flex: 0 0 46%; }
+@media (min-width: 760px) {
+  ._root_vi4zj_3[data-has-image="true"] > .lecture-gifts:last-child {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  ._root_vi4zj_3[data-has-image="true"] > .lecture-gifts:last-child ._leftColumnWrapper_vi4zj_33 {
+    flex: 1 1 245px;
+  }
+
+  .lecture-gifts__image { flex: 1.35 1 280px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  ._root_vi4zj_3[data-has-image="true"][data-items-count="4"]:has(> .lecture-gifts) {
+    grid-template-areas: "a b c" "d d d";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
 }
 
 .lecture-access {
@@ -389,7 +407,6 @@ header ._logo_1w5x9_43 {
 .project-gallery {
   display: grid;
   gap: clamp(12px, 2vw, 24px);
-  margin-top: clamp(24px, 4vw, 52px);
 }
 
 .project-gallery__item {
@@ -430,7 +447,6 @@ header ._logo_1w5x9_43 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.zc-evidence__stats { margin-top: clamp(22px, 3.8vw, 50px); }
 .zc-evidence__badges { margin-top: clamp(10px, 1.5vw, 20px); }
 
 .zc-evidence__stat,
@@ -592,14 +608,11 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 .registration-countdown {
   box-sizing: border-box;
   display: grid;
-  flex: 1 0 auto;
-  align-content: center;
   justify-items: center;
-  gap: 6px;
-  min-height: 104px;
+  gap: 4px;
   padding: 10px 12px;
   border: 1px solid #eee4ff;
-  border-radius: 20px;
+  border-radius: 16px;
   background: #e0ccff;
   color: #281747;
   text-align: center;
@@ -607,14 +620,14 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
 .registration-countdown__label {
   color: #432864;
-  font-size: clamp(13px, 1.2vw, 17px);
+  font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 600;
   line-height: 1.25;
 }
 
 .registration-countdown__time {
   color: #281747;
-  font-size: clamp(40px, 13vw, 68px);
+  font-size: clamp(24px, 2.25vw, 34px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.04em;
@@ -623,20 +636,12 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 }
 
 @media (min-width: 1280px) {
+  #claude-code ._textContent_1arjx_43 { justify-content: center; }
+
   #claude-code ._bottomContentWrapper_1arjx_56 {
-    flex: 1 1 auto;
-    align-items: stretch;
     height: auto;
-    margin-top: 0;
-    padding-top: 16px;
+    padding-top: 0;
   }
 
   #claude-code .hero-registration { position: static; }
-
-  .registration-countdown { padding-block: 8px; }
-
-  .registration-countdown__time {
-    font-size: clamp(68px, 5.7vw, 92px);
-    line-height: .98;
-  }
 }
