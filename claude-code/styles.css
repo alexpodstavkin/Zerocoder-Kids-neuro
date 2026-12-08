@@ -673,6 +673,7 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   #claude-code ._headerTitle_1arjx_80 {
     font-size: clamp(35px, 3.85vw, 48px);
     line-height: 1.05;
+    text-wrap: balance;
   }
 
   #claude-code ._headerSubtitle_1arjx_91 {
