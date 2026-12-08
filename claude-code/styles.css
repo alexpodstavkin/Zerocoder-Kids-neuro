@@ -663,6 +663,11 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
 .hero-title__product { white-space: nowrap; }
 
+#claude-code ._headerSubtitle_1arjx_91 strong {
+  color: #fff;
+  font-weight: 600;
+}
+
 @media (max-width: 359px) {
   #claude-code ._textContent_1arjx_43 { padding: 16px 14px 20px; }
   #claude-code h1 { margin-bottom: 10px; line-height: 1.1; }
@@ -685,7 +690,7 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 .hero-registration ._button_1ybcb_5[data-size="large"] {
   min-height: 56px;
   padding: 14px 18px;
-  border-radius: 16px;
+  border-radius: 16px 16px 0 0;
   font-size: clamp(16px, 1.45vw, 21px);
   font-weight: 600;
   line-height: 1.2;
@@ -693,20 +698,19 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
 .hero-registration__note {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   margin: 0;
-  padding: clamp(11px, 1.1vw, 16px);
-  border: 1px solid #ffd579;
-  border-radius: 16px;
-  background: #fff0cf;
-  color: #493316;
-  font-size: clamp(13px, 1.1vw, 15px);
+  padding: clamp(10px, 1vw, 14px);
+  border-radius: 0 0 16px 16px;
+  background: #fff2d7;
+  color: #5d4830;
+  font-size: clamp(12px, 1vw, 14px);
   line-height: 1.35;
 }
 
 .hero-registration__note strong {
   color: #2e1d09;
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -746,10 +750,9 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 10px;
-  border-color: rgb(172 193 233 / 45%);
-  border-radius: 12px;
-  background: rgb(15 34 66 / 88%);
+  padding: 2px 2px 0;
+  border: 0;
+  background: transparent;
   text-align: left;
 }
 
