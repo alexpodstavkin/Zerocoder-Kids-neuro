@@ -339,20 +339,12 @@ header ._logo_1w5x9_43 {
 
 .lecture-access {
   justify-content: center;
-  border-color: #b7a0f4;
-  background: #e4d8ff;
-  color: #382265;
+  border-color: #f3c45f;
+  background: #ffe392;
+  color: #32200f;
 }
 
 .lecture-access ._leftColumnWrapper_vi4zj_33 { margin-block: auto; }
-
-@media (prefers-color-scheme: dark) {
-  .lecture-access {
-    border-color: #8768dc;
-    background: #39265e;
-    color: #f0e8ff;
-  }
-}
 
 .lecture-comparison {
   --frame-inset: clamp(10px, 1.3vw, 18px);
@@ -427,10 +419,10 @@ header ._logo_1w5x9_43 {
   align-items: center;
   gap: clamp(18px, 3vw, 40px);
   padding: clamp(20px, 4vw, 54px);
-  border: 1px solid #d9c9fb;
+  border: 1px solid #6840b3;
   border-radius: clamp(20px, 2.5vw, 32px);
-  background: #eee7ff;
-  color: #281747;
+  background: #4c2292;
+  color: #faf7ff;
 }
 
 .lecture-cta__panel h2 {
@@ -444,14 +436,24 @@ header ._logo_1w5x9_43 {
 .lecture-cta__panel p {
   max-width: 60ch;
   margin: 0;
-  color: #4a3965;
+  color: #f0e7ff;
   font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.45;
 }
 
+._button_1ybcb_5[data-analytics-info="entityType=lecture-cta-button"] {
+  --fill-accent-uchebnik: 255, 215, 72;
+  --fill-accent-uchebnik-hover: 255, 197, 50;
+  --color: 39, 26, 13;
+}
+
+._button_1ybcb_5[data-analytics-info="entityType=lecture-cta-button"]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #3e2670;
+}
+
 :is(.lecture-cta__panel, .sticky-registration) ._button_1ybcb_5[data-size="large"] {
-  --fill-accent-uchebnik: 105, 61, 220;
-  --fill-accent-uchebnik-hover: 87, 42, 190;
   min-width: 0;
   min-height: 56px;
   padding: 12px clamp(14px, 2.5vw, 32px);
@@ -463,16 +465,6 @@ header ._logo_1w5x9_43 {
 
 @media (min-width: 760px) {
   .lecture-cta__panel { grid-template-columns: minmax(0, 1fr) max-content; }
-}
-
-@media (prefers-color-scheme: dark) {
-  .lecture-cta__panel {
-    border-color: #54406f;
-    background: #2a1e40;
-    color: #faf6ff;
-  }
-
-  .lecture-cta__panel p { color: #dfd2f3; }
 }
 
 .project-gallery {
