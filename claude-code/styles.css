@@ -586,6 +586,11 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
   ._root_1801j_18 { inset-inline: var(--mobile-page-gutter); }
 
+  #claude-code ._img_1arjx_31 {
+    aspect-ratio: auto;
+    height: min(44vw, 210px);
+  }
+
   #claude-code h1 { text-wrap: balance; }
 }
 
@@ -633,6 +638,47 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   letter-spacing: -.04em;
   line-height: 1;
   white-space: nowrap;
+}
+
+@media (min-width: 760px) and (max-width: 1279px) {
+  #claude-code ._content_1arjx_11 {
+    box-sizing: border-box;
+    justify-content: center;
+    min-height: clamp(480px, 47vw, 560px);
+    padding: clamp(26px, 3.2vw, 40px);
+    background: #0b234a;
+  }
+
+  #claude-code ._img_1arjx_31 {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  #claude-code ._img_1arjx_31 img { object-position: 70% center; }
+
+  #claude-code ._img_1arjx_31::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #081f43 5%, rgb(8 31 67 / 92%) 32%, rgb(8 31 67 / 48%) 59%, transparent 85%);
+    content: "";
+  }
+
+  #claude-code ._textContent_1arjx_43 {
+    position: relative;
+    width: min(58%, 500px);
+    padding: 0;
+  }
+
+  #claude-code ._headerTitle_1arjx_80 {
+    font-size: clamp(35px, 3.85vw, 48px);
+    line-height: 1.05;
+  }
+
+  #claude-code ._headerSubtitle_1arjx_91 {
+    font-size: clamp(16px, 1.65vw, 20px);
+    line-height: 1.4;
+  }
 }
 
 @media (min-width: 1280px) {
