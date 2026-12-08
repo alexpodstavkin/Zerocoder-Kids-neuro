@@ -670,6 +670,19 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   min-width: 0;
 }
 
+.hero-registration__note {
+  margin: 0;
+  padding: clamp(10px, 1vw, 14px);
+  border: 1px solid rgb(171 194 237 / 40%);
+  border-radius: 16px;
+  background: rgb(26 45 79 / 90%);
+  color: #e8efff;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.4;
+}
+
+.hero-registration__note strong { color: #fff; }
+
 .registration-countdown {
   box-sizing: border-box;
   display: grid;
