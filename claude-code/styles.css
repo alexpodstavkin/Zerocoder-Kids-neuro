@@ -533,12 +533,6 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
 .zc-evidence__badge-art--media .m-rbc { background: #146a4e; }
 
-.zc-evidence__caption {
-  max-width: 760px;
-  margin: clamp(24px, 3vw, 42px) 0 14px;
-  color: rgb(var(--outline-primary));
-}
-
 .zc-evidence__logos {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
