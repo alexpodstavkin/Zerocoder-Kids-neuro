@@ -751,14 +751,11 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 }
 
 .hero-registration__details {
-  display: grid;
-  gap: 3px;
   font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 600;
   line-height: 1.35;
   text-wrap: balance;
 }
-
-.hero-registration__details > :first-child { font-weight: 600; }
 
 #claude-code ._bottomContentWrapper_1arjx_56 {
   margin-top: 20px;
