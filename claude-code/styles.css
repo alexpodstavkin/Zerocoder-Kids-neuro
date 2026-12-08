@@ -1,5 +1,10 @@
 /* Стили страницы подключены выше. Свои переопределения можно добавлять сюда. */
 
+.tj-light-theme {
+  --background-primary: 255, 255, 255;
+  --surface-secondary: 248, 247, 251;
+}
+
 main ._root_1lejp_3 h3 {
   font-size: clamp(24px, 2.4vw, 28px);
   font-weight: 700;
@@ -187,8 +192,9 @@ header ._logo_1w5x9_43 {
 
 .zc-footer {
   box-sizing: border-box;
-  background: #1d1b1c;
-  color: #fff;
+  border-top: 1px solid #e6e2eb;
+  background: rgb(var(--surface-secondary));
+  color: #28223b;
   padding: 60px 30px 40px;
 }
 
@@ -202,7 +208,7 @@ header ._logo_1w5x9_43 {
 
 .zc-footer h2 {
   margin: 0 0 14px;
-  color: rgb(255 255 255 / 68%);
+  color: #555066;
   font-size: 14px;
   font-weight: 500;
 }
@@ -212,7 +218,7 @@ header ._logo_1w5x9_43 {
   width: fit-content;
   max-width: 100%;
   margin-bottom: 9px;
-  color: #fff;
+  color: inherit;
   font-size: 14px;
   line-height: 1.45;
   text-decoration: none;
@@ -234,9 +240,19 @@ header ._logo_1w5x9_43 {
   height: 32px;
 }
 
+.zc-footer__sk-badge {
+  display: block;
+  width: auto;
+  height: 34px;
+  box-sizing: content-box;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #28223b;
+}
+
 .zc-footer-footer__addr {
   margin: 14px 0 20px;
-  color: rgb(255 255 255 / 75%);
+  color: #555066;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -258,11 +274,11 @@ header ._logo_1w5x9_43 {
   height: 38px;
   margin: 0;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 1px solid #dad3e5;
   border-radius: 10px;
 }
 
-.zc-footer-soc a:hover { background: rgb(255 255 255 / 12%); }
+.zc-footer-soc a:hover { background: #ede7f5; }
 
 .zc-footer-soc svg {
   width: 18px;
@@ -278,8 +294,8 @@ header ._logo_1w5x9_43 {
   gap: 14px 20px;
   margin-top: 12px;
   padding-top: 22px;
-  border-top: 1px solid rgb(255 255 255 / 14%);
-  color: rgb(255 255 255 / 68%);
+  border-top: 1px solid #e6e2eb;
+  color: #555066;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -360,17 +376,19 @@ header ._logo_1w5x9_43 {
   gap: var(--frame-inset);
   min-width: 0;
   overflow: hidden;
+  border: 1px solid #e6deef;
   border-radius: clamp(18px, 2vw, 30px);
-  color: #fff;
-  background: radial-gradient(ellipse at 70% 70%, #143966, #071931 78%);
+  background: #f8f6fc;
+  color: #2b2040;
 }
 
 .lecture-comparison__label,
 .lecture-comparison__list {
   box-sizing: border-box;
   margin: 0 var(--frame-inset);
-  border: 1px solid #c7d7ef;
+  border: 1px solid #e1d7ec;
   border-radius: clamp(12px, 1.4vw, 20px);
+  background: #fff;
 }
 
 .lecture-comparison__label {
@@ -380,24 +398,25 @@ header ._logo_1w5x9_43 {
   text-transform: uppercase;
 }
 
+.lecture-comparison__card--after .lecture-comparison__label { background: #ece3fa; }
+
 .lecture-comparison__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: clamp(12px, 1.4vw, 20px) clamp(16px, 2.2vw, 34px);
   padding: clamp(14px, 1.65vw, 24px) clamp(15px, 2vw, 28px) clamp(14px, 1.65vw, 24px) clamp(26px, 2.7vw, 38px);
-  color: #e4edfb;
+  color: #443a55;
   font-size: clamp(15px, 1.4vw, 21px);
   line-height: 1.4;
   list-style: disc outside;
 }
 
-.lecture-comparison__list strong { color: #fff; }
+.lecture-comparison__list strong { color: #2b2040; }
 
 .lecture-comparison__art {
   aspect-ratio: 3 / 2;
   background: url("assets/zerocoder/claude-code-comparison.png") left bottom / 200% 100% no-repeat;
-  mask-image: linear-gradient(transparent, #000 24%);
 }
 
 .lecture-comparison__card--after .lecture-comparison__art { background-position: right bottom; }
