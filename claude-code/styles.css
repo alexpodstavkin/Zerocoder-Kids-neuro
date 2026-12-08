@@ -651,17 +651,29 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
     display: none;
   }
 
+  #claude-code ._textContent_1arjx_43 { padding: 18px 16px 22px; }
+  #claude-code ._metaWrapper_1arjx_113 { display: none; }
   #claude-code h1 { text-wrap: balance; }
+  #claude-code ._headerSubtitle_1arjx_91 { line-height: 1.4; }
 }
 
 #claude-code ._bottomContentWrapper_1arjx_56 {
   margin-top: 20px;
 }
 
+.hero-title__product { white-space: nowrap; }
+
+@media (max-width: 359px) {
+  #claude-code ._textContent_1arjx_43 { padding: 16px 14px 20px; }
+  #claude-code h1 { margin-bottom: 10px; line-height: 1.1; }
+  #claude-code ._headerSubtitle_1arjx_91 { font-size: 15px; }
+  #claude-code ._bottomContentWrapper_1arjx_56 { margin-top: 16px; }
+}
+
 #claude-code .hero-registration {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   width: min(100%, 450px);
 }
 
@@ -670,18 +682,34 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   min-width: 0;
 }
 
-.hero-registration__note {
-  margin: 0;
-  padding: clamp(10px, 1vw, 14px);
-  border: 1px solid rgb(171 194 237 / 40%);
+.hero-registration ._button_1ybcb_5[data-size="large"] {
+  min-height: 56px;
+  padding: 14px 18px;
   border-radius: 16px;
-  background: rgb(26 45 79 / 90%);
-  color: #e8efff;
-  font-size: clamp(13px, 1.1vw, 15px);
-  line-height: 1.4;
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-.hero-registration__note strong { color: #fff; }
+.hero-registration__note {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: clamp(11px, 1.1vw, 16px);
+  border: 1px solid #ffd579;
+  border-radius: 16px;
+  background: #fff0cf;
+  color: #493316;
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.35;
+}
+
+.hero-registration__note strong {
+  color: #2e1d09;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
 
 .registration-countdown {
   box-sizing: border-box;
@@ -711,6 +739,28 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   letter-spacing: -.04em;
   line-height: 1;
   white-space: nowrap;
+}
+
+.hero-registration .registration-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-color: rgb(172 193 233 / 45%);
+  border-radius: 12px;
+  background: rgb(15 34 66 / 88%);
+  text-align: left;
+}
+
+.hero-registration .registration-countdown__label {
+  color: #d3def3;
+  font-size: clamp(11px, 1vw, 14px);
+}
+
+.hero-registration .registration-countdown__time {
+  color: #fff;
+  font-size: clamp(19px, 1.8vw, 25px);
 }
 
 .sticky-registration {
