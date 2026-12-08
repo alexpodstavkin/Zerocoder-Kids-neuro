@@ -647,72 +647,7 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
   ._root_1801j_18 { inset-inline: var(--mobile-page-gutter); }
 
-  #claude-code ._img_1arjx_31 {
-    display: none;
-  }
-
-  #claude-code ._textContent_1arjx_43 { padding: 18px 16px 22px; }
-  #claude-code ._metaWrapper_1arjx_113 { display: none; }
   #claude-code h1 { text-wrap: balance; }
-  #claude-code ._headerSubtitle_1arjx_91 { line-height: 1.4; }
-}
-
-#claude-code ._bottomContentWrapper_1arjx_56 {
-  margin-top: 20px;
-}
-
-.hero-title__product { white-space: nowrap; }
-
-#claude-code ._headerSubtitle_1arjx_91 strong {
-  color: #fff;
-  font-weight: 600;
-}
-
-@media (max-width: 359px) {
-  #claude-code ._textContent_1arjx_43 { padding: 16px 14px 20px; }
-  #claude-code h1 { margin-bottom: 10px; line-height: 1.1; }
-  #claude-code ._headerSubtitle_1arjx_91 { font-size: 15px; }
-  #claude-code ._bottomContentWrapper_1arjx_56 { margin-top: 16px; }
-}
-
-#claude-code .hero-registration {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: min(100%, 450px);
-}
-
-.hero-registration ._ctaButtonWrapper_tqpd2_27 {
-  width: 100%;
-  min-width: 0;
-}
-
-.hero-registration ._button_1ybcb_5[data-size="large"] {
-  min-height: 56px;
-  padding: 14px 18px;
-  border-radius: 16px 16px 0 0;
-  font-size: clamp(16px, 1.45vw, 21px);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.hero-registration__note {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: clamp(10px, 1vw, 14px);
-  border-radius: 0 0 16px 16px;
-  background: #fff2d7;
-  color: #5d4830;
-  font-size: clamp(12px, 1vw, 14px);
-  line-height: 1.35;
-}
-
-.hero-registration__note strong {
-  color: #2e1d09;
-  font-size: clamp(15px, 1.25vw, 18px);
-  line-height: 1.2;
-  text-wrap: balance;
 }
 
 .registration-countdown {
@@ -743,27 +678,6 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   letter-spacing: -.04em;
   line-height: 1;
   white-space: nowrap;
-}
-
-.hero-registration .registration-countdown {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 2px 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
-}
-
-.hero-registration .registration-countdown__label {
-  color: #d3def3;
-  font-size: clamp(11px, 1vw, 14px);
-}
-
-.hero-registration .registration-countdown__time {
-  color: #fff;
-  font-size: clamp(19px, 1.8vw, 25px);
 }
 
 .sticky-registration {
@@ -800,84 +714,94 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   }
 }
 
-@media (min-width: 760px) and (max-width: 1279px) {
-  #claude-code ._content_1arjx_11 {
-    box-sizing: border-box;
-    justify-content: center;
-    min-height: clamp(480px, 47vw, 560px);
-    padding: clamp(26px, 3.2vw, 40px);
-    background: #0b234a;
+@media (max-width: 759px) {
+  #claude-code ._image_1d96n_7 {
+    transform: scale(1.35);
+    transform-origin: 87% 51%;
   }
+}
 
-  #claude-code ._img_1arjx_31 {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-  }
+#claude-code .hero-registration ._button_1ybcb_5 {
+  --fill-accent-uchebnik: inherit;
+  --fill-accent-uchebnik-hover: inherit;
+  --color: var(--static-light);
+}
 
-  #claude-code ._img_1arjx_31 img { object-position: 70% center; }
+.hero-registration__note {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  color: #e5edfc;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.4;
+}
 
-  #claude-code ._img_1arjx_31::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #081f43 5%, rgb(8 31 67 / 92%) 32%, rgb(8 31 67 / 48%) 59%, transparent 85%);
-    content: "";
-  }
+.hero-registration__note strong { color: #fff; }
 
-  #claude-code ._textContent_1arjx_43 {
-    position: relative;
-    width: min(58%, 500px);
-    padding: 0;
-  }
+#claude-code ._bottomContentWrapper_1arjx_56 {
+  margin-top: 20px;
+}
 
-  #claude-code ._headerTitle_1arjx_80 {
-    font-size: clamp(35px, 3.85vw, 48px);
-    line-height: 1.05;
-    text-wrap: balance;
-  }
+#claude-code .hero-registration {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 450px);
+}
 
-  #claude-code ._headerSubtitle_1arjx_91 {
-    font-size: clamp(16px, 1.65vw, 20px);
-    line-height: 1.4;
-  }
+.hero-registration ._ctaButtonWrapper_tqpd2_27 {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-registration .registration-countdown {
+  box-sizing: border-box;
+  display: grid;
+  flex: 1 0 auto;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 104px;
+  padding: 10px 12px;
+  border: 1px solid #eee4ff;
+  border-radius: 20px;
+  background: #e0ccff;
+  color: #281747;
+  text-align: center;
+}
+
+.hero-registration .registration-countdown__label {
+  color: #432864;
+  font-size: clamp(13px, 1.2vw, 17px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hero-registration .registration-countdown__time {
+  color: #281747;
+  font-size: clamp(40px, 13vw, 68px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 @media (min-width: 1280px) {
-  #claude-code ._textContent_1arjx_43 { justify-content: center; }
-
   #claude-code ._bottomContentWrapper_1arjx_56 {
+    flex: 1 1 auto;
+    align-items: stretch;
     height: auto;
-    padding-top: 0;
+    margin-top: 0;
+    padding-top: 16px;
   }
 
   #claude-code .hero-registration { position: static; }
-}
 
-@media (min-width: 1280px) and (max-height: 720px) {
-  #claude-code ._content_1arjx_11 {
-    aspect-ratio: auto;
-    min-height: clamp(470px, calc(100svh - 92px), 630px);
-    padding-block: 28px;
+  .hero-registration .registration-countdown { padding-block: 8px; }
+
+  .hero-registration .registration-countdown__time {
+    font-size: clamp(68px, 5.7vw, 92px);
+    line-height: .98;
   }
-
-  #claude-code ._headerTitle_1arjx_80 {
-    font-size: clamp(38px, 6.7vh, 52px);
-    line-height: 1.05;
-  }
-
-  #claude-code ._headerSubtitle_1arjx_91 {
-    font-size: clamp(17px, 2.8vh, 21px);
-    line-height: 1.4;
-  }
-}
-
-@media (min-width: 760px) and (max-height: 520px) and (pointer: coarse) {
-  #claude-code ._content_1arjx_11 {
-    aspect-ratio: auto;
-    min-height: 0;
-    background: #0b2d61;
-  }
-
-  #claude-code ._img_1arjx_31 { display: none; }
-  #claude-code ._textContent_1arjx_43 { width: 100%; }
 }
