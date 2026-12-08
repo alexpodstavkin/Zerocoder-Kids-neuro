@@ -102,6 +102,7 @@
     });
     logos.append(...copies);
 
+    const pixelsPerSecond = 120;
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let paused = motionPreference.matches;
     let visible = false;
@@ -115,7 +116,7 @@
 
     function advance(now) {
       if (lastTime !== undefined && now >= resumeAt && !touching && loopWidth > 0) {
-        fraction += Math.min(now - lastTime, 50) * 0.035;
+        fraction += Math.min(now - lastTime, 50) * pixelsPerSecond / 1000;
         const pixels = Math.floor(fraction);
         if (pixels > 0) {
           viewport.scrollLeft = (viewport.scrollLeft + pixels) % loopWidth;
