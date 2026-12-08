@@ -46,7 +46,6 @@
 <link href="assets/css/dates-seo-markdown-d31aedb1.css" media="all" rel="stylesheet"/>
 <link href="assets/css/skill-course-video-cover-e66f0a54.css" media="all" rel="stylesheet"/>
 <link href="assets/css/get-banners-entity-type-197e33bd.css" media="all" rel="stylesheet"/>
-<link href="assets/css/support-widget-66ae41d2.css" media="all" rel="stylesheet"/>
 <link href="assets/css/use-course-dialog-a8c03c35.css" media="all" rel="stylesheet"/>
 <link href="assets/css/Modal-56f89b32.css" media="all" rel="stylesheet"/>
 <link href="assets/css/Popover-834e63ed.css" media="all" rel="stylesheet"/>
@@ -63,9 +62,9 @@
 <link href="assets/css/index7-4403f8f7.css" media="all" rel="stylesheet"/>
 <link href="assets/css/index2-a67010ba.css" media="all" rel="stylesheet"/>
 <link href="assets/css/parse-markdown-link-5ccf414a.css" media="all" rel="stylesheet"/>
-<link href="styles.css?v=7" rel="stylesheet"/>
-<script defer="" src="interactions.js"></script>
-<script defer="" src="course-cta.js"></script><meta content="noindex,nofollow" name="robots"/><link href="assets/zerocoder/logo.png" rel="icon" type="image/png"/></head>
+<link href="styles.css?v=8" rel="stylesheet"/>
+<script defer="" src="interactions.js?v=2"></script>
+<script defer="" src="course-cta.js?v=2"></script><meta content="noindex,nofollow" name="robots"/><link href="assets/zerocoder/logo.png" rel="icon" type="image/png"/></head>
 <body id="top">
 <div class="_root_145zn_3" data-direction="down" data-is-urania-layout="true">
 <div class="_layout_m2vub_3">
@@ -281,7 +280,7 @@
 <div class="_root_1801j_18">
 <div class="_content_1801j_33" data-analytics-info="entityType=sticky-wrapper">
 <div class="_animated_youjc_3" data-is-full-on-mobile="true"><button class="_button_1ybcb_5" data-analytics-info="entityType=lecture-cta-button" data-fullsize="true" data-group="accent" data-nomargin="true" data-rounded="true" data-size="large" data-uchebnik="true" data-with-icon="false" type="button">Учиться бесплатно</button></div>
-<div class="_animated_youjc_3" data-animation-name="show" data-is-full-on-mobile="false"><button aria-expanded="false" aria-label="Открыть меню поддержки" class="_button_8l4ap_6" data-analytics-info="entityType=support-widget" type="button"><span class="_icon_1hfx1_1" data-size="match-text"><svg fill="currentColor" height="25" viewbox="0 0 25 25" width="25" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M12.5 4A8.5 8.5 0 0 0 4 12.5c0 1.772.541 3.414 1.467 4.775l.276.405-.152.467a7.3 7.3 0 0 1-1.198 2.218c.948-.11 1.953-.306 2.873-.65l.452-.17.414.248A8.5 8.5 0 1 0 12.5 4M2 12.5C2 6.701 6.701 2 12.5 2S23 6.701 23 12.5 18.3 23 12.5 23c-1.801 0-3.5-.454-4.983-1.256-1.97.643-4.089.743-5.414.755a1.09 1.09 0 0 1-1.065-.812c-.1-.374-.006-.847.377-1.155 1.14-.917 1.768-1.79 2.112-2.577A10.46 10.46 0 0 1 2 12.5" fill-rule="evenodd"></path></svg></span></button></div></div></div></div></div></div></main>
+</div></div></div></div></div></main>
 <footer aria-label="Информация о Зерокодере" class="zc-footer">
 <div class="zc-footer-wrap">
 <div>
@@ -317,9 +316,16 @@
 </div>
 </footer></div></div>
 <div>
-</div><dialog aria-labelledby="local-course-dialog-title" class="local-course-dialog" id="local-course-dialog">
+</div><dialog aria-label="Запись на бесплатные лекции" class="local-course-dialog" id="local-course-dialog">
+<div class="local-course-dialog__controls">
 <button aria-label="Закрыть окно" autofocus="" class="local-course-dialog__close" type="button">×</button>
-<h2 id="local-course-dialog-title">Запись на бесплатные лекции</h2>
-<p>Одна регистрация открывает доступ к трём эфирам и финальному интенсиву. Ссылка на первый эфир придёт в Telegram.</p>
-<a class="local-course-dialog__continue" href="https://university.zerocoder.ru/pl/lite/widget/widget?id=1648221&amp;loc=https%3A%2F%2Fweb.zerocoder.ru%2Fclaude%2F">Перейти к регистрации</a>
+</div>
+<div class="local-course-dialog__widget" data-state="idle">
+<iframe class="local-course-dialog__frame" title="Форма регистрации на бесплатные лекции"></iframe>
+<p class="local-course-dialog__loading" role="status">Загружаем форму регистрации…</p>
+<div class="local-course-dialog__fallback">
+<p role="status">Форма регистрации не загрузилась.</p>
+<a href="https://university.zerocoder.ru/pl/lite/widget/widget?id=1648221" rel="noopener" target="_blank">Открыть форму в новой вкладке</a>
+</div>
+</div>
 </dialog></body></html>

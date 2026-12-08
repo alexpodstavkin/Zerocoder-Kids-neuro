@@ -8,61 +8,77 @@ main ._root_1lejp_3 h3 {
 
 .local-course-dialog {
   box-sizing: border-box;
-  width: min(440px, calc(100vw - 32px));
+  width: min(720px, calc(100% - 24px));
   max-width: none;
-  padding: 32px;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overscroll-behavior: contain;
   border: 0;
-  border-radius: 24px;
-  background: rgb(var(--surface-primary, 255, 255, 255));
-  color: rgb(var(--text-primary, 0, 0, 0));
+  border-radius: 20px;
+  background: #fff;
+  color: #242033;
 }
 
 .local-course-dialog::backdrop {
   background: rgb(0 0 0 / 48%);
 }
 
-.local-course-dialog h2 {
-  margin: 0 32px 12px 0;
-  font-size: 24px;
-  line-height: 1.25;
+html:has(.local-course-dialog[open]) {
+  overflow: hidden;
 }
 
-.local-course-dialog p {
-  margin: 0 0 24px;
-  line-height: 1.45;
+.local-course-dialog__controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
 }
 
 .local-course-dialog__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: grid;
+  flex: none;
   width: 36px;
   height: 36px;
-  place-items: center;
+  margin: 8px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgb(var(--surface-secondary, 240, 240, 240));
+  background: #f0ebff;
   color: inherit;
-  font-size: 24px;
+  font: 24px/1 system-ui, sans-serif;
   cursor: pointer;
 }
 
-.local-course-dialog__continue {
-  display: inline-flex;
-  min-height: 48px;
-  padding: 10px 20px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 24px;
-  background: #ffdd2d;
-  color: #141414;
-  font-weight: 600;
-  text-decoration: none;
+.local-course-dialog__widget {
+  position: relative;
+  display: grid;
+  min-height: 180px;
+  place-items: center;
 }
 
-.local-course-dialog__continue:hover {
-  background: #fcc521;
+.local-course-dialog__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  visibility: hidden;
+}
+
+.local-course-dialog__widget[data-state="ready"] .local-course-dialog__frame { visibility: visible; }
+
+.local-course-dialog__loading,
+.local-course-dialog__fallback {
+  display: none;
+  margin: 0;
+  padding: 34px 20px;
+  text-align: center;
+}
+
+.local-course-dialog__widget[data-state="loading"] .local-course-dialog__loading,
+.local-course-dialog__widget[data-state="error"] .local-course-dialog__fallback {
+  display: block;
 }
 
 .brand-header { justify-content: center; }
@@ -113,8 +129,6 @@ header ._logo_1w5x9_43 {
     transform-origin: 87% 51%;
   }
 }
-
-._link_8l4ap_28:focus-visible { outline: 2px solid currentColor; }
 
 .lecture-gifts__title { margin: 0 0 12px; }
 
