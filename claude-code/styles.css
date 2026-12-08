@@ -691,3 +691,21 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
   #claude-code .hero-registration { position: static; }
 }
+
+@media (min-width: 1280px) and (max-height: 720px) {
+  #claude-code ._content_1arjx_11 {
+    aspect-ratio: auto;
+    min-height: clamp(470px, calc(100svh - 92px), 630px);
+    padding-block: 28px;
+  }
+
+  #claude-code ._headerTitle_1arjx_80 {
+    font-size: clamp(38px, 6.7vh, 52px);
+    line-height: 1.05;
+  }
+
+  #claude-code ._headerSubtitle_1arjx_91 {
+    font-size: clamp(17px, 2.8vh, 21px);
+    line-height: 1.4;
+  }
+}
