@@ -123,13 +123,6 @@ header ._logo_1w5x9_43 {
   filter: grayscale(1) brightness(1.7);
 }
 
-@media (max-width: 759px) {
-  ._image_1d96n_7 {
-    transform: scale(1.35);
-    transform-origin: 87% 51%;
-  }
-}
-
 .lecture-gifts__title { margin: 0 0 12px; }
 
 .lecture-gifts p { margin: 0 0 10px; }
@@ -655,8 +648,7 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   ._root_1801j_18 { inset-inline: var(--mobile-page-gutter); }
 
   #claude-code ._img_1arjx_31 {
-    aspect-ratio: auto;
-    height: min(44vw, 210px);
+    display: none;
   }
 
   #claude-code h1 { text-wrap: balance; }
@@ -811,4 +803,15 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
     font-size: clamp(17px, 2.8vh, 21px);
     line-height: 1.4;
   }
+}
+
+@media (min-width: 760px) and (max-height: 520px) and (pointer: coarse) {
+  #claude-code ._content_1arjx_11 {
+    aspect-ratio: auto;
+    min-height: 0;
+    background: #0b2d61;
+  }
+
+  #claude-code ._img_1arjx_31 { display: none; }
+  #claude-code ._textContent_1arjx_43 { width: 100%; }
 }
