@@ -3,16 +3,21 @@
 @tailwind utilities;
 
 /* ============================================================
-   АКЦЕНТ ПРОЕКТА — меняй ТОЛЬКО эти 4 переменные под лендинг.
-   Нейтрали ниже не трогай (они постоянны для всего бренда).
+   Акцент проекта и палитра новогоднего лендинга.
+   Нейтрали бренда определены отдельно.
    Готовые пресеты — в конце файла, просто скопируй нужный блок.
    ============================================================ */
 :root {
-  /* === АКЦЕНТ (дефолт — зелёный, цвет логотипа = ядро бренда Зерокодер) === */
-  --acc: #4d55f5;       /* основной акцент: кнопки, иконки, выделения */
-  --acc-dark: #3a41d9;  /* hover / тёмный вариант (≈ −15% L) */
-  --acc-soft: #eceefe;  /* пастельная заливка/тинт: бейджи, soft-фоны, иконки-чипы */
-  --acc-2: #fe6a08;     /* конец градиента (соседний оттенок) */
+  --acc: #563bc8;
+  --acc-dark: #40268f;
+  --acc-soft: #eae2ff;
+  --acc-2: #7960e5;
+
+  --zb-ink: #25183f;
+  --zb-page: #fbf9ff;
+  --zb-paper: #f4efff;
+  --zb-lime: #c3f325;
+  --zb-lime-hover: #b4e21c;
 
   /* === НЕЙТРАЛИ — ПОСТОЯННЫ, НЕ МЕНЯТЬ === */
   --ink: #141413;       /* основной текст (тёплый near-black) */
@@ -31,15 +36,14 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  background: #fff;
+  background: var(--zb-page);
   font-size: 16px;
   line-height: 1.55; /* универсальный body-lh со всех живых лендов */
   -webkit-font-smoothing: antialiased;
 }
-/* Как в образце: на телефоне (<480) вся страница бежевая, шире — белая с бежевой колонкой. */
 @media (max-width: 479px) {
   body {
-    background: #f6f5f1;
+    background: var(--zb-paper);
   }
 }
 
@@ -252,13 +256,17 @@ details.faq-item p {
   max-width: 100%;
   margin: 0 auto;
   padding: 20px 0 4px;
-  background: #f6f5f1;
+  background: var(--zb-paper);
 }
 .zb-logo {
   display: block;
   width: auto;
   height: 60px;
   margin: 0 auto;
+}
+.zb-logo,
+.zb-footer-brand img {
+  filter: hue-rotate(-55deg) saturate(1.2);
 }
 .zb-content {
   width: 760px;
@@ -294,7 +302,7 @@ details.faq-item p {
   font-size: 28px;
   line-height: 27px;
   font-weight: 700;
-  color: #0e0e0e;
+  color: var(--zb-ink);
   white-space: nowrap;
 }
 .zb-timer {
@@ -320,7 +328,7 @@ details.faq-item p {
   width: 30px;
   height: 44px;
   border-radius: 6px;
-  background: #fe6a08;
+  background: var(--acc-dark);
   color: #fff;
   font-family: Arial, sans-serif;
   font-size: 32px;
@@ -333,14 +341,14 @@ details.faq-item p {
   right: 0;
   top: 21.5px;
   height: 1px;
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.2);
 }
 .zb-unit-label {
   margin-top: 3px;
   font-family: Arial, sans-serif;
   font-size: 14px;
   line-height: 14px;
-  color: #000;
+  color: var(--zb-ink);
 }
 .zb-pill {
   display: flex;
@@ -350,15 +358,19 @@ details.faq-item p {
   height: 60px;
   margin-top: 84px; /* пилюля top 528 */
   border-radius: 30px;
-  background: #fe6a08;
-  color: #fff;
+  background: var(--zb-lime);
+  color: var(--zb-ink);
   font-size: 16px;
   line-height: 24.8px;
   font-weight: 700;
-  transition: opacity 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out;
 }
 .zb-pill:hover {
-  opacity: 0.9;
+  background: var(--zb-lime-hover);
+}
+.zb-pill:focus-visible {
+  outline: 2px solid var(--acc-dark);
+  outline-offset: 3px;
 }
 
 /* H1: плашка как фигуры Tilda — полоса высотой lh+3 от верха строки */
@@ -369,7 +381,7 @@ details.faq-item p {
   line-height: var(--lh);
   font-weight: 700;
   letter-spacing: -1.5px;
-  color: #0d0d0d;
+  color: var(--zb-ink);
 }
 .zb-hl {
   color: #fff;
@@ -389,8 +401,8 @@ details.faq-item p {
   margin-top: 35px;
   padding: 20px;
   border-radius: 20px;
-  background: var(--acc);
-  color: #fff;
+  background: var(--acc-soft);
+  color: var(--zb-ink);
   font-size: 18px;
   line-height: 25px;
   font-weight: 600;
@@ -405,14 +417,14 @@ details.faq-item p {
   margin-top: 20px;
   font-size: 16px;
   line-height: 22px;
-  color: #000;
+  color: var(--zb-ink);
 }
 .zb-letter p + p {
   margin-top: 22px; /* пустая строка <br><br>, как в образце */
 }
 
 .zb-form {
-  /* белая карточка: форма выделяется на бежевом фоне. Виджет 1623916 без своего верхнего отступа — без минуса */
+  /* Белая карточка вокруг виджета GetCourse */
   margin: 32px 0 40px;
   padding: 24px 20px 8px;
   background: #fff;
@@ -513,10 +525,10 @@ details.faq-item p {
   justify-content: space-between;
   gap: 8px 24px;
   flex-wrap: wrap;
-  background: var(--dark);
+  background: var(--zb-ink);
   font-size: 12px;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.55);
+  color: #e3d9ff;
 }
 .zb-footer-brand {
   display: flex;
@@ -524,6 +536,9 @@ details.faq-item p {
   gap: 8px;
   font-size: 14px;
   color: #fff;
+}
+.zb-footer-brand img {
+  clip-path: circle(41.7%);
 }
 .zb-footer-links {
   display: flex;

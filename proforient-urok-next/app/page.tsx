@@ -26,8 +26,8 @@ export default function Page() {
         <div className="zb-content">
           <div className="zb-photo">
             <Image
-              src={asset('/kids-orange.jpg')}
-              alt="Девочка и мальчик улыбаются за столом с ноутбуком"
+              src={asset('/kids-new-year.jpg')}
+              alt="Зерокодер для детей. Кот в новогодней шапке с ноутбуком"
               fill
               priority
               sizes="(max-width: 479px) 95vw, 760px"
