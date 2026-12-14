@@ -413,16 +413,6 @@ details.faq-item p {
   height: 40px;
 }
 
-.zb-letter {
-  margin-top: 20px;
-  font-size: 16px;
-  line-height: 22px;
-  color: var(--zb-ink);
-}
-.zb-letter p + p {
-  margin-top: 22px; /* пустая строка <br><br>, как в образце */
-}
-
 .zb-form {
   /* Белая карточка вокруг виджета GetCourse */
   margin: 32px 0 40px;
@@ -497,8 +487,6 @@ details.faq-item p {
     border-radius: 10px;
   }
   .zb-rocket { width: 50px; height: 50px; }
-  .zb-letter { margin-top: 10px; padding: 0 10px; font-size: 14px; line-height: 20px; }
-  .zb-letter p + p { margin-top: 20px; }
   .zb-form { margin-top: 24px; margin-bottom: 24px; padding: 16px 8px 4px; border-radius: 10px; max-width: none; }
 }
 
