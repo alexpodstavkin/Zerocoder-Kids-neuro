@@ -1,5 +1,25 @@
 /* Стили страницы подключены выше. Свои переопределения можно добавлять сюда. */
 
+html.tj-light-theme {
+  color-scheme: light;
+  --claude-clay: 217, 119, 87;
+  --claude-ink: 20, 20, 19;
+  --claude-ivory: #faf9f5;
+  --claude-tinted-art: grayscale(100%) sepia(82%) saturate(1.8) hue-rotate(-18deg);
+  --background-primary: 250, 249, 245;
+  --background-secondary: 250, 249, 245;
+  --surface-primary: 248, 242, 233;
+  --surface-secondary: 242, 238, 230;
+  --surface-hover: 235, 230, 219;
+  --fill-secondary: 232, 226, 216;
+  --outline-primary: var(--claude-ink);
+  --outline-secondary: 64, 55, 47;
+  --outline-slight: 210, 198, 182;
+  --outline-interactive: 141, 62, 41;
+  --outline-interactive-hover: 111, 45, 28;
+  --outline-focus: 177, 80, 52;
+}
+
 main ._root_1lejp_3 h3 {
   font-size: clamp(24px, 2.4vw, 28px);
   font-weight: 700;
@@ -15,8 +35,8 @@ main ._root_1lejp_3 h3 {
   overscroll-behavior: contain;
   border: 0;
   border-radius: 20px;
-  background: #fff;
-  color: #242033;
+  background: var(--claude-ivory);
+  color: rgb(var(--claude-ink));
 }
 
 .local-course-dialog::backdrop {
@@ -44,7 +64,7 @@ html:has(.local-course-dialog[open]) {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #f0ebff;
+  background: #f4ded2;
   color: inherit;
   font: 24px/1 system-ui, sans-serif;
   cursor: pointer;
@@ -80,6 +100,8 @@ html:has(.local-course-dialog[open]) {
 .local-course-dialog__widget[data-state="error"] .local-course-dialog__fallback {
   display: block;
 }
+
+.local-course-dialog__fallback a { color: #8d3e29; }
 
 .brand-header { justify-content: center; }
 
@@ -129,9 +151,13 @@ header ._logo_1w5x9_43 {
 
 .difficulty-mark img { display: block; }
 
+#claude-code .difficulty-mark[data-is-filled="false"] { opacity: .48; }
+
 .difficulty-mark[data-is-filled="false"] img {
-  filter: grayscale(1) brightness(1.7);
+  filter: grayscale(1) brightness(.7);
 }
+
+._factoid_vi4zj_39 { color: rgb(var(--outline-primary)); }
 
 .lecture-gifts__title { margin: 0 0 12px; }
 
@@ -148,6 +174,7 @@ header ._logo_1w5x9_43 {
 .lecture-program-icon[data-covered="true"] img,
 .lecture-program-icon img {
   object-fit: contain;
+  filter: var(--claude-tinted-art);
 }
 
 .lecture-speaker {
@@ -190,8 +217,9 @@ header ._logo_1w5x9_43 {
 
 .zc-footer {
   box-sizing: border-box;
-  background: #1d1b1c;
-  color: #fff;
+  border-top: 1px solid rgb(var(--outline-slight));
+  background: rgb(var(--surface-secondary));
+  color: rgb(var(--claude-ink));
   padding: 60px 30px 40px;
 }
 
@@ -205,7 +233,7 @@ header ._logo_1w5x9_43 {
 
 .zc-footer h2 {
   margin: 0 0 14px;
-  color: rgb(255 255 255 / 68%);
+  color: rgb(var(--outline-secondary));
   font-size: 14px;
   font-weight: 500;
 }
@@ -215,7 +243,7 @@ header ._logo_1w5x9_43 {
   width: fit-content;
   max-width: 100%;
   margin-bottom: 9px;
-  color: #fff;
+  color: inherit;
   font-size: 14px;
   line-height: 1.45;
   text-decoration: none;
@@ -237,9 +265,19 @@ header ._logo_1w5x9_43 {
   height: 32px;
 }
 
+.zc-footer-sk {
+  display: block;
+  box-sizing: content-box;
+  width: auto;
+  height: 34px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #332820;
+}
+
 .zc-footer-footer__addr {
   margin: 14px 0 20px;
-  color: rgb(255 255 255 / 75%);
+  color: rgb(var(--outline-secondary));
   font-size: 14px;
   line-height: 1.5;
 }
@@ -261,11 +299,11 @@ header ._logo_1w5x9_43 {
   height: 38px;
   margin: 0;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 1px solid #c8bfb2;
   border-radius: 10px;
 }
 
-.zc-footer-soc a:hover { background: rgb(255 255 255 / 12%); }
+.zc-footer-soc a:hover { background: rgb(var(--surface-hover)); }
 
 .zc-footer-soc svg {
   width: 18px;
@@ -281,8 +319,8 @@ header ._logo_1w5x9_43 {
   gap: 14px 20px;
   margin-top: 12px;
   padding-top: 22px;
-  border-top: 1px solid rgb(255 255 255 / 14%);
-  color: rgb(255 255 255 / 68%);
+  border-top: 1px solid #d5ccbf;
+  color: rgb(var(--outline-secondary));
   font-size: 13px;
   line-height: 1.45;
 }
@@ -361,15 +399,16 @@ header ._logo_1w5x9_43 {
   min-width: 0;
   overflow: hidden;
   border-radius: clamp(18px, 2vw, 30px);
-  color: #fff;
-  background: radial-gradient(ellipse at 70% 70%, #143966, #071931 78%);
+  border: 1px solid #ded0c2;
+  color: rgb(var(--claude-ink));
+  background: #f5ebe1;
 }
 
 .lecture-comparison__label,
 .lecture-comparison__list {
   box-sizing: border-box;
   margin: 0 var(--frame-inset);
-  border: 1px solid #c7d7ef;
+  border: 1px solid #dfcdbf;
   border-radius: clamp(12px, 1.4vw, 20px);
 }
 
@@ -378,6 +417,7 @@ header ._logo_1w5x9_43 {
   padding: clamp(9px, 1vw, 15px) 10px;
   text-align: center;
   text-transform: uppercase;
+  color: #773c2b;
 }
 
 .lecture-comparison__list {
@@ -386,18 +426,23 @@ header ._logo_1w5x9_43 {
   align-content: start;
   gap: clamp(12px, 1.4vw, 20px) clamp(16px, 2.2vw, 34px);
   padding: clamp(14px, 1.65vw, 24px) clamp(15px, 2vw, 28px) clamp(14px, 1.65vw, 24px) clamp(26px, 2.7vw, 38px);
-  color: #e4edfb;
+  color: rgb(var(--outline-secondary));
   font-size: clamp(15px, 1.4vw, 21px);
   line-height: 1.4;
   list-style: disc outside;
 }
 
-.lecture-comparison__list strong { color: #fff; }
+.lecture-comparison__list strong { color: rgb(var(--claude-ink)); }
 
 .lecture-comparison__art {
   aspect-ratio: 3 / 2;
   background: url("assets/zerocoder/claude-code-comparison.png") left bottom / 200% 100% no-repeat;
-  mask-image: linear-gradient(transparent, #000 24%);
+  mask-image: linear-gradient(transparent, #000 34%);
+}
+
+.lecture-comparison__art,
+#claude-code ._image_1d96n_7 {
+  filter: var(--claude-tinted-art);
 }
 
 .lecture-comparison__card--after .lecture-comparison__art { background-position: right bottom; }
@@ -425,9 +470,9 @@ header ._logo_1w5x9_43 {
 
 .lecture-access,
 .lecture-cta__panel {
-  border-color: #2d694e;
-  background: #174a35;
-  color: #f3fbf5;
+  border-color: #e6cdc0;
+  background: #f3e4da;
+  color: rgb(var(--claude-ink));
 }
 
 .lecture-cta__panel h2 {
@@ -441,21 +486,21 @@ header ._logo_1w5x9_43 {
 .lecture-cta__panel p {
   max-width: 60ch;
   margin: 0;
-  color: #e2f5e8;
+  color: rgb(var(--outline-secondary));
   font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.45;
 }
 
 ._button_1ybcb_5[data-analytics-info="entityType=lecture-cta-button"] {
-  --fill-accent-uchebnik: 75, 239, 142;
-  --fill-accent-uchebnik-hover: 57, 224, 123;
-  --color: 15, 35, 25;
+  --fill-accent-uchebnik: var(--claude-clay);
+  --fill-accent-uchebnik-hover: 235, 147, 118;
+  --color: var(--claude-ink);
 }
 
 ._button_1ybcb_5[data-analytics-info="entityType=lecture-cta-button"]:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--claude-ivory);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px #103121;
+  box-shadow: 0 0 0 5px #60392c;
 }
 
 :is(.lecture-cta__panel, .sticky-registration) ._button_1ybcb_5[data-size="large"] {
@@ -494,7 +539,8 @@ header ._logo_1w5x9_43 {
 
 .project-gallery__item figcaption {
   padding: 14px 18px;
-  color: rgb(var(--outline-secondary));
+  background: rgb(var(--surface-primary));
+  color: rgb(var(--outline-primary));
   font: var(--body-medium);
 }
 
@@ -507,9 +553,16 @@ header ._logo_1w5x9_43 {
     grid-template-rows: minmax(0, 1fr) auto;
   }
 
-  .project-gallery__item--website img {
-    height: 100%;
+  .project-gallery__image-frame {
+    position: relative;
     min-height: 0;
+    overflow: hidden;
+  }
+
+  .project-gallery__image-frame img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
     object-fit: cover;
   }
 }
@@ -739,22 +792,20 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   justify-items: center;
   gap: 4px;
   padding: 10px 12px;
-  border: 1px solid #eee4ff;
+  border: 1px solid #e8c3b3;
   border-radius: 16px;
-  background: #e0ccff;
-  color: #281747;
+  background: #f4ded2;
+  color: #42271f;
   text-align: center;
 }
 
 .registration-countdown__label {
-  color: #432864;
   font-size: clamp(13px, 1.05vw, 15px);
   font-weight: 600;
   line-height: 1.25;
 }
 
 .registration-countdown__time {
-  color: #281747;
   font-size: clamp(24px, 2.25vw, 34px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -790,6 +841,23 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   width: auto;
 }
 
+#claude-code ._content_1arjx_11 {
+  --hero-paper: 247 239 229;
+  background-color: rgb(var(--hero-paper));
+}
+
+#claude-code ._textContent_1arjx_43 { --color: var(--outline-secondary); }
+#claude-code ._headerTitle_1arjx_80 { --color: rgb(var(--claude-ink)); }
+
+#claude-code ._img_1arjx_31 { position: relative; }
+
+#claude-code ._img_1arjx_31::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(var(--hero-paper)) 39%, rgb(var(--hero-paper) / 86%) 46%, transparent 67%);
+  content: "";
+}
+
 @media (max-width: 759px) {
   .registration-countdown--sticky {
     width: clamp(110px, 33vw, 225px);
@@ -801,6 +869,11 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   }
   #claude-code ._img_1arjx_31 {
     max-height: clamp(112px, 30svh, 230px);
+    border-radius: 0;
+  }
+
+  #claude-code ._img_1arjx_31::after {
+    background: linear-gradient(0deg, rgb(var(--hero-paper)), rgb(var(--hero-paper) / 22%) 28%, transparent 58%);
   }
 
   #claude-code ._image_1d96n_7 {
@@ -823,10 +896,7 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
   }
 
   #claude-code ._img_1arjx_31::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(6 24 56 / 94%), rgb(6 24 56 / 76%) 66%, rgb(6 24 56 / 58%));
-    content: "";
+    background: linear-gradient(90deg, rgb(var(--hero-paper) / 98%), rgb(var(--hero-paper) / 93%) 66%, rgb(var(--hero-paper) / 86%));
   }
 
   #claude-code ._textContent_1arjx_43 { position: relative; }
@@ -943,10 +1013,7 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 
 @media (760px <= width < 1280px) {
   #claude-code ._img_1arjx_31::after {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(6 24 56 / 82%) 20%, rgb(6 24 56 / 58%) 48%, transparent 76%);
-    content: "";
+    background: linear-gradient(90deg, rgb(var(--hero-paper)) 44%, rgb(var(--hero-paper) / 88%) 52%, transparent 73%);
   }
 
   #claude-code ._headerTitle_1arjx_80 {
