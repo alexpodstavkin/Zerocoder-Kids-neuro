@@ -12,37 +12,39 @@
     });
     if (!countdowns.length) return;
 
-    const storageKey = 'zerocoder-claude:registration-countdown-deadline';
-    const durationMs = 9 * 60 * 60 * 1000;
+    const storageKey = 'zerocoder-claude:registration-countdown-start';
+    const durationMs = 12 * 60 * 60 * 1000;
     let activeDay;
     let deadline;
     let tick;
 
-    function deadlineForDay(now, day) {
-      const nextDeadline = now + durationMs;
+    function startForDay(now, day) {
       try {
-        const savedDeadline = Number(localStorage.getItem(storageKey));
-        const startedAt = savedDeadline - durationMs;
+        const startedAt = Number(localStorage.getItem(storageKey));
         if (startedAt > 0 && startedAt <= now && new Date(startedAt).toDateString() === day) {
-          return savedDeadline;
+          return startedAt;
         }
-        localStorage.setItem(storageKey, String(nextDeadline));
+        localStorage.setItem(storageKey, String(now));
       } catch {
-        // The timer keeps running for this visit if storage is unavailable.
+        // Keep the daily start in memory when storage is unavailable.
       }
-      return nextDeadline;
+      return now;
     }
 
     function update() {
       window.clearTimeout(tick);
       const now = new Date();
+      const timestamp = now.getTime();
       const day = now.toDateString();
       if (activeDay !== day) {
         activeDay = day;
-        deadline = deadlineForDay(now.getTime(), day);
+        deadline = startForDay(timestamp, day) + durationMs;
       }
 
-      const remainingMs = Math.max(0, deadline - now.getTime());
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const untilMidnight = midnight.getTime() - timestamp;
+      const countdownActive = deadline > timestamp;
+      const remainingMs = countdownActive ? deadline - timestamp : untilMidnight;
       const seconds = Math.ceil(remainingMs / 1000);
       const time = [
         Math.floor(seconds / 3600),
@@ -51,14 +53,12 @@
       ].map((part) => String(part).padStart(2, '0')).join(':');
 
       for (const { label, initialLabel, display } of countdowns) {
-        const caption = remainingMs > 0 ? initialLabel : 'Отсчёт завершён';
+        const caption = countdownActive ? initialLabel : 'До нового отсчёта';
         if (label.textContent !== caption) label.textContent = caption;
         if (display.textContent !== time) display.textContent = time;
       }
 
-      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      const untilMidnight = midnight.getTime() - now.getTime();
-      const nextTick = remainingMs > 0 ? remainingMs % 1000 || 1000 : untilMidnight;
+      const nextTick = remainingMs % 1000 || 1000;
       tick = window.setTimeout(update, Math.min(nextTick, untilMidnight));
     }
 
