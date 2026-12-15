@@ -117,12 +117,12 @@ header ._logo_1w5x9_43 {
   header ._header_1w5x9_5 { padding-block: 12px 20px; }
 
   .brand-logo {
-    gap: 10px;
-    font-size: clamp(34px, 9.75vw, 38px);
+    gap: 7px;
+    font-size: clamp(25px, 7.2vw, 28px);
   }
 
   .brand-logo img {
-    width: clamp(52px, 15.4vw, 60px);
+    width: clamp(38px, 11vw, 43px);
     height: auto;
   }
 }
@@ -812,8 +812,8 @@ a.zc-evidence__badge:hover b { text-decoration: underline; }
 @media (max-width: 759px) and (max-height: 480px) {
   header ._header_1w5x9_5 { padding-block: 4px; }
 
-  .brand-logo { font-size: clamp(22px, 6vw, 29px); }
-  .brand-logo img { width: 36px; }
+  .brand-logo { font-size: clamp(17px, 4.7vw, 22px); }
+  .brand-logo img { width: 27px; }
 
   #claude-code ._img_1arjx_31 {
     position: absolute;
